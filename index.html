@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            BASE-CHANGE
+        </title>
+        <link rel="stylesheet" href="style.css">
+        <script text="text/javascript" language="javascript"  src="SCRIPT.js">
+        </script>
+    </head>
+    <body bgcolor="black">
+        <header>
+            <div id="title">
+                TYPE CONVERSION
+                <div id="header">
+                   <a href="" style="text-decoration: underline;">
+                      HOME
+                   </a>
+                   <a href="about.html">
+                      ABOUT
+                   </a>
+                   <div id="theme" style="display:inline-block; width:fit-content;">
+                       <a href="#" >
+                           THEME
+                       </a>
+                       <div id="show">
+                           <div class="ht" id="light">
+                               <button onclick="light()">
+                                 LIGHT
+                               </button>
+                           </div>
+                           <div class="ht">
+                               <button onclick="dark()">
+                                 DARK
+                               </button>
+                           </div>
+                           <div class="ht">
+                               <button onclick="palelight()">
+                                 PALE LIGHT
+                               </button>
+                           </div>
+                           <div class="ht">
+                               <button onclick="superdark()">
+                                 SUPER DARK
+                               </button>
+                           </div>
+                       </div>
+                   </div>
+                   <a href="HELP.html">
+                       HELP
+                   </a>
+               </div>
+            </div>
+        </header>
+        <div style="width:100%">
+        <center>
+            <div id="pagechange">
+                <div style="margin-right:5%; margin-left:5%">
+                    <button onclick="prev()" id="buleft">
+                    </button>
+                </div>
+                <button class="pagecbutton" id="conv" onclick="conv()">CONVERSION</button>
+                <button class="pagecbutton" id="calc" onclick="calc()">CALCULATOR</button>
+                <button class="pagecbutton" id="comp" onclick="comp()">COMPLEMENT</button>
+                <div style="margin-left:5%; margin-right:5%">
+                    <button id="buright" onclick="next()">
+                    </button>
+                </div>
+            </div>
+        </center>
+        </div>
+        <hr>
+        <div id="pchangeb">
+        <div id="body">
+            <div>
+                <p>
+                  ENTER THE NUMBER:
+                </p>
+                <input placeholder="NUMBER:"type="text" id="inpu" class="input">
+            </div>
+        </div>
+        <div id="body">
+            <div>
+                <div id="bodyc">
+                <p>
+                  BASE:
+                </p>
+            
+                <input placeholder="INPUT" type="number" id="base" class="input">  
+            </div>
+        </div>
+            <div>
+                <p>
+                  TO
+                </p>
+            </div>
+            <div>
+                <div id="bodyc">
+                <p>
+                  BASE:
+                </p>
+                <input placeholder="OUTPUT" type="number" id="basef" class="input">  
+            </div>
+        </div>
+        </div>
+        <center>
+            <div id="answerdiv">
+                <h1 id="answer"></h1>
+            </div>
+            <button onclick="conversion()" id="convert">
+              CONVERT
+            </button>
+        </center>
+        </div>
+
+
+        <div id="pchangec">
+            <div id="body">
+                <div>
+                    <div id="bodyc">
+                    <p>
+                      ENTER FIRST NUMBER:
+                    </p>
+                    <input placeholder="NUMBER:"type="text" id="inpu2" class="input">
+                </div>
+                </div>
+                <div>
+                    <div id="bodyc">
+                    <p>
+                      BASE:
+                    </p>
+                    <input placeholder="INPUT" type="number" id="base2" class="input">  
+                </div>
+            </div>
+            </div>
+            <div id="body">
+                <div>
+                    <div id="bodyc">
+                    <p>
+                      ENTER SECOND NUMBER:
+                    </p>
+                    <input placeholder="NUMBER:"type="text" id="inpu3" class="input">
+                </div>
+            </div>
+                    <div>
+                        <div id="bodyc">
+                        <p>
+                          BASE:
+                        </p>
+                        <input placeholder="INPUT" type="number" id="base3" class="input">  
+                    </div>
+                </div>
+                </div>
+                <div id="body">
+                    <div id="theme" style=" border: 3px solid black; background-color: rgb(255, 255, 255) ;padding:3px; margin :20px; border-radius:15px; color: rgb(0, 0, 0); display:inline-block; font-size:40px; width:fit-content;">
+                        OPERATION
+                        <center>
+                            <div  style=" border-radius: 15px; background-color: rgb(58, 114, 82); width:40%; height:fit-content; padding:2px;">
+                                <p id="fix" style ="display:inline-block; margin:4px;">
+                                  (+)
+                                </p>
+                            </div>
+                        </center>
+                        <div id="show">
+                            <div class="ht">
+                                <button onclick="add()">
+                                  (+)
+                                </button>
+                                <br>
+                            </div>
+                            <div class="ht">
+                                <button onclick="sub()">
+                                  (-)
+                                </button>
+                                <br>
+                            </div>
+                            <div class="ht">
+                                <button onclick="mul()">
+                                  (*)
+                                </button>
+                            </div>
+                            <div class="ht">
+                                <button onclick="dev()">
+                                  (/)
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div>
+                        <div id="bodyc">
+                        <p>
+                          BASE:
+                        </p>
+                        <input placeholder="OUTPUT" type="number" id="basef2" class="input">  
+                    </div>
+                </div>
+                </div>
+
+                <center>
+                    <div id="answerdiv2">
+                        <h1 id="answer2"></h1>
+                    </div>
+                    <button onclick="calculation()" id="convert">
+                      RESULT
+                    </button>
+                </center>
+            </div>
+
+
+        <div id="pchangeco">
+            <div id="body">
+                <div>
+                    <p>
+                      ENTER THE NUMBER:
+                    </p>
+                    <input placeholder="NUMBER:"type="text" id="inpu4" class="input">
+                </div>
+            </div>
+            <div id="body">
+                <div id="bodyc">
+                    <p>
+                      BASE:
+                    </p>
+                    <input placeholder="INPUT" type="number" id="base4" class="input">  
+                </div>
+                <div style=" display:flex; justify-content: space-around; height:60px; width:50%; min-width: 200px; max-width: 400px;">
+                    <button id="Rs" onclick="rs()" style="border:4px solid black; border-radius:10px; height:100%; width:45%; font-size: 30px; margin:2px;">
+                        Rs
+                    </button>
+                    <button id="R1s" onclick="r1s()" style="border:1px solid black; border-radius:10px; height:100%; width:45%; font-size: 30px; margin:2px;">
+                        (R-1)s
+                    </button>
+                </div>
+            </div>
+            <center>
+                <div id="answerdiv3">
+                    <h1 id="answer3">   
+                    </h1>
+                </div>
+                <button onclick="complement()" id="convert">
+                  RESULT
+                </button>
+            </center>
+        </div>
+        <footer>
+            <div style="background-color: rgb(58, 55, 55); padding:30px; margin-top:100px">
+                <h1 style="color:cyan; font-size: 30px; font-family: 'Courier New', Courier, monospace;">
+                    <CENTER>
+                        *In case of any problem can go to help button at the top <BR>  Creator: <BR>  KUNAL SHARMA
+                    </CENTER>
+                </h1>
+            </div>
+        </footer>
+    </body>
+</html>
