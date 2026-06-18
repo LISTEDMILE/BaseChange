@@ -1,256 +1,368 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>
-            BASE-CHANGE
-        </title>
-        <link rel="stylesheet" href="style.css">
-        <script text="text/javascript" language="javascript"  src="SCRIPT.js">
-        </script>
-    </head>
-    <body bgcolor="black">
-        <header>
-            <div id="title">
-                TYPE CONVERSION
-                <div id="header">
-                   <a href="" style="text-decoration: underline;">
-                      HOME
-                   </a>
-                   <a href="about.html">
-                      ABOUT
-                   </a>
-                   <div id="theme" style="display:inline-block; width:fit-content;">
-                       <a href="#" >
-                           THEME
-                       </a>
-                       <div id="show">
-                           <div class="ht" id="light">
-                               <button onclick="light()">
-                                 LIGHT
-                               </button>
-                           </div>
-                           <div class="ht">
-                               <button onclick="dark()">
-                                 DARK
-                               </button>
-                           </div>
-                           <div class="ht">
-                               <button onclick="palelight()">
-                                 PALE LIGHT
-                               </button>
-                           </div>
-                           <div class="ht">
-                               <button onclick="superdark()">
-                                 SUPER DARK
-                               </button>
-                           </div>
-                       </div>
-                   </div>
-                   <a href="HELP.html">
-                       HELP
-                   </a>
-               </div>
-            </div>
-        </header>
-        <div style="width:100%">
-        <center>
-            <div id="pagechange">
-                <div style="margin-right:5%; margin-left:5%">
-                    <button onclick="prev()" id="buleft">
-                    </button>
-                </div>
-                <button class="pagecbutton" id="conv" onclick="conv()">CONVERSION</button>
-                <button class="pagecbutton" id="calc" onclick="calc()">CALCULATOR</button>
-                <button class="pagecbutton" id="comp" onclick="comp()">COMPLEMENT</button>
-                <div style="margin-left:5%; margin-right:5%">
-                    <button id="buright" onclick="next()">
-                    </button>
-                </div>
-            </div>
-        </center>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Base Change | Number System Toolkit</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <div class="logo-circle">B</div>
+
+          <div class="logo-text">
+            <h1 id="title">BASE CHANGE</h1>
+
+            <p>Number System Toolkit</p>
+          </div>
         </div>
-        <hr>
-        <div id="pchangeb">
-        <div id="body">
-            <div>
-                <p>
-                  ENTER THE NUMBER:
-                </p>
-                <input placeholder="NUMBER:"type="text" id="inpu" class="input">
+
+        <div id="header">
+          <a href="" class="active"> Home </a>
+
+          <a href="about.html"> About </a>
+
+          <div id="theme" class="theme-dropdown">
+            <a href="#"> Theme </a>
+
+            <div id="show">
+              <div class="ht">
+                <button onclick="light()">☀ Light</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="dark()">🌙 Dark</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="palelight()">🌤 Pale Light</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="superdark()">🌌 Super Dark</button>
+              </div>
             </div>
+          </div>
         </div>
-        <div id="body">
-            <div>
-                <div id="bodyc">
-                <p>
-                  BASE:
-                </p>
-            
-                <input placeholder="INPUT" type="number" id="base" class="input">  
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+      <span class="badge"> ⚡ Fast • Accurate • Modern </span>
+
+      <h2>
+        Convert Numbers Across
+        <span>Any Base</span>
+      </h2>
+
+      <p>
+        Perform Base Conversion, Number System Calculations, and Complement
+        Operations with a modern interface.
+      </p>
+    </section>
+
+    <!-- ================= PAGE SWITCH ================= -->
+
+    <section class="page-switch">
+      <button onclick="prev()" id="buleft" class="arrow-btn">&#10094;</button>
+
+      <div id="pagechange">
+        <button class="pagecbutton" id="conv" onclick="conv()">
+          Conversion
+        </button>
+
+        <button class="pagecbutton" id="calc" onclick="calc()">
+          Calculator
+        </button>
+
+        <button class="pagecbutton" id="comp" onclick="comp()">
+          Complement
+        </button>
+      </div>
+
+      <button id="buright" onclick="next()" class="arrow-btn">&#10095;</button>
+    </section>
+
+    <main>
+      <!-- ================= CONVERSION ================= -->
+
+      <section id="pchangeb" class="tool-section">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🔄 Base Conversion</h2>
+            <p>Convert numbers from one number system to another.</p>
+          </div>
+
+          <div class="form-grid">
+            <!-- Number -->
+
+            <div class="input-group">
+              <label> Enter Number </label>
+
+              <input
+                type="text"
+                id="inpu"
+                class="input"
+                placeholder="Example : 10110101"
+              />
             </div>
-        </div>
-            <div>
-                <p>
-                  TO
-                </p>
+
+            <!-- Input Base -->
+
+            <div class="input-group">
+              <label> Input Base </label>
+
+              <input type="number" id="base" class="input" placeholder="2" />
             </div>
-            <div>
-                <div id="bodyc">
-                <p>
-                  BASE:
-                </p>
-                <input placeholder="OUTPUT" type="number" id="basef" class="input">  
+
+            <!-- Output Base -->
+
+            <div class="input-group">
+              <label> Output Base </label>
+
+              <input type="number" id="basef" class="input" placeholder="10" />
             </div>
-        </div>
-        </div>
-        <center>
-            <div id="answerdiv">
-                <h1 id="answer"></h1>
+          </div>
+
+          <!-- Examples -->
+
+          <div class="example-row">
+            <span>Popular Bases</span>
+
+            <div class="chips">
+              <span>2</span>
+
+              <span>8</span>
+
+              <span>10</span>
+
+              <span>16</span>
             </div>
-            <button onclick="conversion()" id="convert">
-              CONVERT
+          </div>
+
+          <!-- Button -->
+
+          <div class="action">
+            <button id="convert" onclick="conversion()">
+              ✨ Convert Number
             </button>
-        </center>
+          </div>
+
+          <!-- Result -->
+
+          <div id="answerdiv" class="answer-card">
+            <h4>Converted Result</h4>
+
+            <h1 id="answer"></h1>
+          </div>
         </div>
+      </section>
 
+      <!-- ================= CALCULATOR ================= -->
 
-        <div id="pchangec">
-            <div id="body">
-                <div>
-                    <div id="bodyc">
-                    <p>
-                      ENTER FIRST NUMBER:
-                    </p>
-                    <input placeholder="NUMBER:"type="text" id="inpu2" class="input">
-                </div>
-                </div>
-                <div>
-                    <div id="bodyc">
-                    <p>
-                      BASE:
-                    </p>
-                    <input placeholder="INPUT" type="number" id="base2" class="input">  
-                </div>
-            </div>
-            </div>
-            <div id="body">
-                <div>
-                    <div id="bodyc">
-                    <p>
-                      ENTER SECOND NUMBER:
-                    </p>
-                    <input placeholder="NUMBER:"type="text" id="inpu3" class="input">
-                </div>
-            </div>
-                    <div>
-                        <div id="bodyc">
-                        <p>
-                          BASE:
-                        </p>
-                        <input placeholder="INPUT" type="number" id="base3" class="input">  
-                    </div>
-                </div>
-                </div>
-                <div id="body">
-                    <div id="theme" style=" border: 3px solid black; background-color: rgb(255, 255, 255) ;padding:3px; margin :20px; border-radius:15px; color: rgb(0, 0, 0); display:inline-block; font-size:40px; width:fit-content;">
-                        OPERATION
-                        <center>
-                            <div  style=" border-radius: 15px; background-color: rgb(58, 114, 82); width:40%; height:fit-content; padding:2px;">
-                                <p id="fix" style ="display:inline-block; margin:4px;">
-                                  (+)
-                                </p>
-                            </div>
-                        </center>
-                        <div id="show">
-                            <div class="ht">
-                                <button onclick="add()">
-                                  (+)
-                                </button>
-                                <br>
-                            </div>
-                            <div class="ht">
-                                <button onclick="sub()">
-                                  (-)
-                                </button>
-                                <br>
-                            </div>
-                            <div class="ht">
-                                <button onclick="mul()">
-                                  (*)
-                                </button>
-                            </div>
-                            <div class="ht">
-                                <button onclick="dev()">
-                                  (/)
-                                </button>
-                            </div>
+      <section id="pchangec" class="tool-section">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🧮 Base Calculator</h2>
 
-                        </div>
-                    </div>
-                    <div>
-                        <div id="bodyc">
-                        <p>
-                          BASE:
-                        </p>
-                        <input placeholder="OUTPUT" type="number" id="basef2" class="input">  
-                    </div>
-                </div>
-                </div>
+            <p>
+              Perform arithmetic operations on numbers belonging to different
+              bases.
+            </p>
+          </div>
 
-                <center>
-                    <div id="answerdiv2">
-                        <h1 id="answer2"></h1>
-                    </div>
-                    <button onclick="calculation()" id="convert">
-                      RESULT
-                    </button>
-                </center>
+          <div class="calculator-grid">
+            <!-- First Number -->
+
+            <div class="input-group">
+              <label> First Number </label>
+
+              <input
+                type="text"
+                id="inpu2"
+                class="input"
+                placeholder="Enter first number"
+              />
             </div>
 
+            <div class="input-group">
+              <label> Base </label>
 
-        <div id="pchangeco">
-            <div id="body">
-                <div>
-                    <p>
-                      ENTER THE NUMBER:
-                    </p>
-                    <input placeholder="NUMBER:"type="text" id="inpu4" class="input">
-                </div>
+              <input type="number" id="base2" class="input" placeholder="2" />
             </div>
-            <div id="body">
-                <div id="bodyc">
-                    <p>
-                      BASE:
-                    </p>
-                    <input placeholder="INPUT" type="number" id="base4" class="input">  
-                </div>
-                <div style=" display:flex; justify-content: space-around; height:60px; width:50%; min-width: 200px; max-width: 400px;">
-                    <button id="Rs" onclick="rs()" style="border:4px solid black; border-radius:10px; height:100%; width:45%; font-size: 30px; margin:2px;">
-                        Rs
-                    </button>
-                    <button id="R1s" onclick="r1s()" style="border:1px solid black; border-radius:10px; height:100%; width:45%; font-size: 30px; margin:2px;">
-                        (R-1)s
-                    </button>
-                </div>
+
+            <!-- Second Number -->
+
+            <div class="input-group">
+              <label> Second Number </label>
+
+              <input
+                type="text"
+                id="inpu3"
+                class="input"
+                placeholder="Enter second number"
+              />
             </div>
-            <center>
-                <div id="answerdiv3">
-                    <h1 id="answer3">   
-                    </h1>
-                </div>
-                <button onclick="complement()" id="convert">
-                  RESULT
-                </button>
-            </center>
+
+            <div class="input-group">
+              <label> Base </label>
+
+              <input type="number" id="base3" class="input" placeholder="10" />
+            </div>
+          </div>
+
+          <!-- Operation -->
+
+          <div class="operation-box">
+            <h3>Operation</h3>
+
+            <div class="selected-operation">
+              <span id="fix"> (+) </span>
+            </div>
+
+            <div id="show" class="operation-grid">
+              <div class="ht">
+                <button onclick="add()">+</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="sub()">−</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="mul()">×</button>
+              </div>
+
+              <div class="ht">
+                <button onclick="dev()">÷</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Base -->
+
+          <div class="input-group output-base">
+            <label> Output Base </label>
+
+            <input type="number" id="basef2" class="input" placeholder="10" />
+          </div>
+
+          <!-- Button -->
+
+          <div class="action">
+            <button id="convert" onclick="calculation()">⚡ Calculate</button>
+          </div>
+
+          <!-- Result -->
+
+          <div id="answerdiv2" class="answer-card">
+            <h4>Calculation Result</h4>
+
+            <h1 id="answer2"></h1>
+          </div>
         </div>
-        <footer>
-            <div style="background-color: rgb(58, 55, 55); padding:30px; margin-top:100px">
-                <h1 style="color:cyan; font-size: 30px; font-family: 'Courier New', Courier, monospace;">
-                    <CENTER>
-                        *In case of any problem can go to help button at the top <BR>  Creator: <BR>  KUNAL SHARMA
-                    </CENTER>
-                </h1>
+      </section>
+
+      <!-- ================= COMPLEMENT ================= -->
+
+      <section id="pchangeco" class="tool-section">
+        <div class="glass-card">
+          <div class="card-header">
+            <h2>🧩 Complement Finder</h2>
+
+            <p>Calculate the R's or (R-1)'s complement of any number.</p>
+          </div>
+
+          <!-- Number -->
+
+          <div class="input-group">
+            <label> Enter Number </label>
+
+            <input
+              type="text"
+              id="inpu4"
+              class="input"
+              placeholder="Example : 10101010"
+            />
+          </div>
+
+          <!-- Base -->
+
+          <div class="input-group">
+            <label> Base </label>
+
+            <input type="number" id="base4" class="input" placeholder="2" />
+          </div>
+
+          <!-- Complement Type -->
+
+          <div class="complement-box">
+            <h3>Select Complement</h3>
+
+            <div class="complement-buttons">
+              <button id="Rs" onclick="rs()">R's Complement</button>
+
+              <button id="R1s" onclick="r1s()">(R-1)'s Complement</button>
             </div>
-        </footer>
-    </body>
+          </div>
+
+          <!-- Button -->
+
+          <div class="action">
+            <button id="convert" onclick="complement()">
+              ✨ Find Complement
+            </button>
+          </div>
+
+          <!-- Result -->
+
+          <div id="answerdiv3" class="answer-card">
+            <h4>Result</h4>
+
+            <h1 id="answer3"></h1>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <h2>BASE CHANGE</h2>
+
+        <p>
+          A modern toolkit for Base Conversion, Number System Calculations and
+          Complement Operations.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="creator">
+          Designed & Developed by
+
+          <span> Kunal Sharma </span>
+        </p>
+      </div>
+    </footer>
+
+    <script src="SCRIPT.js"></script>
+  </body>
 </html>
